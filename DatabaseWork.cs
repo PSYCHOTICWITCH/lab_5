@@ -1,4 +1,4 @@
-﻿using NPOI.HSSF.UserModel;
+using NPOI.HSSF.UserModel;
 using NPOI.SS.Formula.Functions;
 using NPOI.SS.UserModel;
 using System;
@@ -62,7 +62,6 @@ namespace lab_5
             var header = sheet.CreateRow(0);
             header.CreateCell(0).SetCellValue("ID");
             header.CreateCell(1).SetCellValue("Имя");
-            header.CreateCell(2).SetCellValue("Фамилия");
 
             int rowIndex = 1;
 
@@ -70,8 +69,7 @@ namespace lab_5
             {
                 var row = sheet.CreateRow(rowIndex++);
                 row.CreateCell(0).SetCellValue(artist.Id());
-                row.CreateCell(1).SetCellValue(artist.Name());
-                row.CreateCell(2).SetCellValue(artist.Surname());
+                row.CreateCell(1).SetCellValue($"{artist.Surname()}, {artist.Name()}");
             }
         }
 
@@ -251,7 +249,7 @@ namespace lab_5
                 string lastName = "";
 
                 string fio = GetCellString(row, fioCol);
-                var parts = fio.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                var parts = fio.Split(", ", StringSplitOptions.RemoveEmptyEntries);
                 if (parts.Length == 2)
                 {
                     lastName = parts[0];
@@ -293,7 +291,10 @@ namespace lab_5
                 int id = ParseInt(idText, "ID", r);
                 string name = GetCellString(row, nameCol);
 
-                result.Add(new Style(id, name));
+                if (name != "")
+                {
+                    result.Add(new Style(id, name));
+                }
             }
 
             return result;
