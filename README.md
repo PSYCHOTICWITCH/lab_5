@@ -12,6 +12,7 @@
 4. FindSheet(workbook, "Художники" / "Стиль" / "Картины") — поиск по Contains, иначе Exception.
 5. ReadArtists / ReadStyles / ReadPaintings → заполнить db.Artists, db.Styles, db.Paintings.
 6. Вернуть db.
+
 Чтение листа:
 1. FindHeaderRow — в первых 21 строке ищет строку с ячейкой id и ≥2 непустыми ячейками (иначе строка 0).
 2. GetHeaders → Dictionary<заголовок, индекс колонки>.
